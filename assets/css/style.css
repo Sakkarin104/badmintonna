@@ -1,0 +1,406 @@
+/* =========================================
+   1. GLOBAL STYLES (ส่วนกลางที่ใช้ทั้งแอป)
+   ========================================= */
+:root {
+    --primary-green: #8FD6A3;
+    --dark-btn: #000000;
+    --light-grey: #f4f4f4;
+    --white: #ffffff;
+    --text-muted: #666666;
+}
+
+body { 
+    font-family: 'Helvetica', sans-serif; 
+    background-color: var(--light-grey); 
+    margin: 0; 
+    padding-bottom: 80px; 
+}
+
+.main-app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 15px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   2. DASHBOARD / MENU CARDS (ฉบับแก้ไขรูปเต็มกรอบ)
+   ========================================= */
+.custom-card {
+    background: var(--white);
+    border-radius: 25px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+    color: #000;
+    /* อนิเมชั่นเด้งนุ่มนวลตอนชี้ */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.custom-card:hover {
+    transform: translateY(-12px) scale(1.02) !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15) !important;
+}
+
+.custom-card img { 
+    width: 100%; 
+    height: 350px; 
+    /* ปรับให้รูปสนามเต็มกรอบ (cover) และรูปไม้แบดเห็นครบ (contain) */
+    object-fit: cover !important; 
+    background-color: #ffffff;
+    transition: transform 0.6s ease !important;
+}
+
+/* เจาะจงเฉพาะรูปไม้แบดให้เห็นเต็มคัน ไม่โดนตัด */
+.custom-card[href="rent.php"] img {
+    object-fit: contain !important;
+}
+
+.custom-card:hover img {
+    transform: scale(1.1); /* อนิเมชั่นซูมรูปเบาๆ */
+}
+
+.custom-card-title { 
+    padding: 20px 25px; 
+    font-weight: bold; 
+    font-size: 24px; 
+    background: #E0E0E0;
+    transition: background 0.3s ease;
+}
+
+.custom-card:hover .custom-card-title {
+    background: #d4d4d4; /* เปลี่ยนสีหัวข้อเล็กน้อยตอนชี้ */
+}
+
+
+/* =========================================
+   3. BOOKING SYSTEM (แก้ไขจุดกลมๆ และเพิ่มความนุ่ม)
+   ========================================= */
+.selectable-option {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+/* ซ่อนจุด Radio Buttons ที่โผล่มา */
+.selectable-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.selectable-option label {
+    display: block;
+    padding: 12px 5px;
+    border: 1.5px solid #333;
+    border-radius: 10px;
+    background-color: var(--white);
+    text-align: center;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 13px;
+    /* อนิเมชั่นการเปลี่ยนสีนุ่มๆ */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* เอฟเฟกต์ตอนกดเลือกสนาม/เวลา */
+.selectable-option label:active {
+    transform: scale(0.94);
+}
+
+/* เมื่อถูกเลือก ให้เปลี่ยนสีและมีเงาจางๆ */
+.selectable-option input:checked + label {
+    background-color: var(--primary-green) !important;
+    border-color: var(--primary-green) !important;
+    color: var(--white) !important;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(143, 214, 163, 0.35);
+}
+
+.btn-confirm-custom {
+    background-color: var(--dark-btn) !important;
+    color: var(--white) !important;
+    width: 100%;
+    padding: 16px !important;
+    border-radius: 12px !important;
+    border: none !important;
+    font-weight: bold !important;
+    font-size: 18px !important;
+    margin-top: 20px;
+    transition: all 0.3s ease !important;
+}
+
+.btn-confirm-custom:hover {
+    background-color: #333 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* =========================================
+   4. RENT SYSTEM - FINAL FIX (รูปเต็ม + ปุ่มชิดขวา)
+   ========================================= */
+.rent-product-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 10px;
+    overflow: hidden;
+    height: 420px; /* ถมพื้นที่ว่างด้านล่าง */
+    display: flex;
+    flex-direction: column;
+}
+
+.rent-img-container {
+    width: 100%;
+    height: 310px; /* ล็อกพื้นที่รูปให้ใหญ่สะใจ */
+    overflow: hidden;
+    background: #fff;
+    display: flex;            /* ใช้ flex เพื่อจัดรูปกึ่งกลาง */
+    align-items: center;
+    justify-content: center;
+}
+
+.rent-img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    /* เปลี่ยนเป็น contain เพื่อเห็นทั้งรูปโดยไม่ครอป */
+    object-fit: contain !important;
+    object-position: center center;
+    display: block;
+    /* ค่าเริ่มต้น ให้ไม่ย่อหรือขยายมาก */
+    transform: scale(1);
+}
+
+/* ปรับสเกลเฉพาะสินค้าแต่ละชนิด */
+.racket-img img {
+    transform: scale(1.1);
+}
+
+.shuttle-img img {
+    transform: scale(1.25);
+}
+
+.rent-product-info {
+    padding: 12px 15px;
+    display: flex;
+    align-items: center; /* จัดให้ชื่อและปุ่มอยู่ระนาบเดียวกัน */
+    background: #fff;
+}
+
+.product-details {
+    text-align: left;
+}
+
+/* --- ดีไซน์ปุ่มบวกลบแบบคลีน และดีดไปทางขวาสุด --- */
+.rent-qty-box {
+    margin-left: auto; /* ไม้ตาย: ดีดส่วนนี้ไปอยู่ขวาสุดของกรอบ */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-btn {
+    border: none;
+    background: #E0E0E0; /* ปุ่มวงกลมเทา */
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.qty-btn:hover {
+    transform: scale(1.15);
+    background: #ccc;
+}
+
+.rent-qty-input {
+    width: 25px;
+    border: none !important;      /* ลบกรอบขาวที่น่าเกลียดออก */
+    background: transparent !important; /* ลบพื้นหลังทิ้งให้ตัวเลขลอยๆ */
+    text-align: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #000;
+}
+
+/* =========================================
+   5. BOTTOM NAVIGATION (ฉบับอนิเมชั่นเด้งนุ่ม)
+   ========================================= */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 70px;
+    background: var(--white);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #eee;
+    z-index: 1000;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.03);
+}
+
+.nav-item {
+    color: #ccc;
+    font-size: 24px;
+    text-decoration: none;
+    /* อนิเมชั่นการตอบสนองที่ลื่นไหล */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.nav-item:hover {
+    transform: scale(1.4) translateY(-5px) !important; /* ขยายและลอยขึ้นตอนชี้ */
+    color: #888 !important;
+}
+
+.nav-item.active {
+    color: #000 !important;
+    /* รักษาอาการเด้งค้างของหน้าปัจจุบัน */
+    transform: translateY(-10px) !important;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* แก้หน้า Profile ให้เมนูดูดี */
+.profile-menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px !important; /* เพิ่มพื้นที่ให้เมนูหายใจ */
+    border-bottom: 1px solid #f5f5f5;
+    text-decoration: none !important;
+    color: #000 !important; /* เปลี่ยนตัวหนังสือเป็นสีดำ */
+    transition: background 0.3s ease;
+}
+
+.profile-menu-item i.me-3 {
+    width: 25px; /* ล็อกความกว้างไอคอนให้ตรงกัน */
+    text-align: center;
+}
+
+/* ซ่อนจุด Radio ในหน้า Booking ให้กริบ 100% */
+.selectable-option input[type="radio"] {
+    display: none !important; /* บังคับซ่อนทิ้งไปเลย */
+}
+/* =========================================
+   6. PROFILE SYSTEM (คุมโทนสีดำ + ปุ่ม Logout มีสี)
+   ========================================= */
+.profile-card {
+    background: #fff;
+    border-radius: 25px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.profile-menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px !important;
+    border-bottom: 1px solid #f5f5f5;
+    text-decoration: none !important;
+    /* เปลี่ยนสีตัวอักษรและไอคอนให้เป็นสีดำตามปุ่มข้างล่าง */
+    color: #000 !important; 
+    transition: all 0.3s ease;
+}
+
+.profile-menu-item i {
+    /* ปรับไอคอนให้เป็นสีดำสนิท */
+    color: #000 !important;
+    width: 25px;
+    text-align: center;
+}
+
+.profile-menu-item:hover {
+    background: #f9f9f9;
+    transform: translateX(5px); /* เพิ่มอนิเมชั่นเลื่อนขวานิดๆ ตอนชี้ */
+}
+
+/* ปรับแต่งปุ่ม Logout ให้มีสีสัน */
+.btn-logout-custom {
+    background: #dc3545 !important; /* ใช้สีแดงเพื่อให้ดูเด่นชัด */
+    color: #fff !important;
+    border: none !important;
+    border-radius: 15px !important;
+    padding: 15px !important;
+    font-weight: bold !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+}
+
+.btn-logout-custom:hover {
+    background: #bb2d3b !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.35) !important;
+}
+/* =========================================
+   7. HISTORY SYSTEM (คุมโทนขาว-ดำ + อนิเมชันนุ่มๆ)
+   ========================================= */
+.history-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+    /* อนิเมชันค่อยๆ ลอยขึ้นเมื่อโหลดหน้า */
+    animation: slideUp 0.5s ease-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.history-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f5f5f5;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+/* ปรับสัญลักษณ์ไอคอน วันที่/เวลา ให้เป็นสีดำ */
+.history-card i {
+    color: #000 !important; 
+    width: 20px;
+    text-align: center;
+    margin-right: 8px;
+}
+
+.history-status-badge {
+    background: #000; /* เปลี่ยนจากสีเขียวเป็นสีดำคุมโทน */
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.history-total-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #000;
+    margin-top: 10px;
+    display: block;
+}
